@@ -37,7 +37,6 @@ CHECKOUT_COMPLETE = (
 
 
 class CheckoutPage(BasePage):
-
     def add_first_product_and_checkout(self):
         """첫 상품 담기 → 장바구니 → Proceed To Checkout"""
         self.wait.until(EC.presence_of_all_elements_located((AppiumBy.ID, PRODUCT_ID)))[0].click()

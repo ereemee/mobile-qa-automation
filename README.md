@@ -113,7 +113,9 @@ mobile-qa-automation/
 │   └── pre-commit         # 커밋 전 ruff 검사 hook
 ├── pages/
 │   ├── __init__.py
-│   ├── login_page.py      # 로그인 화면 Page Object (메뉴 이동·로그인·에러 메시지)
+│   ├── base_page.py       # 모든 Page Object의 부모 (driver·wait 준비, 에러 메시지 읽기)
+│   ├── products_page.py   # 상품 목록·상세·장바구니 뱃지 Page Object
+│   ├── login_page.py      # 로그인 화면 Page Object (메뉴 이동·로그인)
 │   └── checkout_page.py   # 결제 흐름 Page Object (장바구니 → 배송지 → 결제 정보 → 주문)
 ├── tests/
 │   ├── test_app.py        # 앱 실행 / 상품 상세 / 장바구니 테스트
@@ -166,4 +168,4 @@ mobile-qa-automation/
 - **해결**: 화면 이동은 에뮬레이터에서 직접 하고, pytest 실행 전에는 Inspector 세션을 닫음
 
 ## 앞으로 할 일
-[TODO.md](TODO.md) 참고 — 결제 정보 필수값 검증, Page Object Model 리팩터링(pages/), 클라우드 디바이스 팜(AWS Device Farm 등) 연동 검토 예정
+[TODO.md](TODO.md) 참고 — 배송지·결제 정보 필드별 필수값 검증(parametrize), 주문 확인 화면 표시값 검증, 클라우드 디바이스 팜(AWS Device Farm 등) 연동 검토 예정
