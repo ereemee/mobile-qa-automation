@@ -5,18 +5,14 @@
 
 from appium.webdriver.common.appiumby import AppiumBy
 from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.support.ui import WebDriverWait
 
 from locators import LOGIN_BTN_ID, MENU_ID, PASSWORD_ID, PRODUCT_ID, USERNAME_ID
+from pages.base_page import BasePage
 
 LOG_IN_MENU = (AppiumBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("Log In")')
 
 
-class LoginPage:
-    def __init__(self, driver, timeout=10):
-        self.driver = driver
-        self.wait = WebDriverWait(driver, timeout)
-
+class LoginPage(BasePage):
     def open_menu(self):
         """왼쪽 위 메뉴를 연다"""
         self.wait.until(EC.element_to_be_clickable((AppiumBy.ID, MENU_ID))).click()

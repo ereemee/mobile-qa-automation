@@ -26,6 +26,7 @@ from locators import (
     TO_PAYMENT_ID,
     ZIP_ID,
 )
+from pages.base_page import BasePage
 from testdata import PAYMENT, SHIPPING
 
 PLACE_ORDER = (AppiumBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("Place Order")')
@@ -35,10 +36,7 @@ CHECKOUT_COMPLETE = (
 )
 
 
-class CheckoutPage:
-    def __init__(self, driver, timeout=10):
-        self.driver = driver
-        self.wait = WebDriverWait(driver, timeout)
+class CheckoutPage(BasePage):
 
     def add_first_product_and_checkout(self):
         """첫 상품 담기 → 장바구니 → Proceed To Checkout"""
@@ -99,10 +97,6 @@ class CheckoutPage:
     def place_order(self):
         self.scroll_to_text("Review Order").click()
         self.wait.until(EC.element_to_be_clickable(PLACE_ORDER)).click()
-
-    def error_text(self, error_id):
-        """에러 TextView가 보일 때까지 기다렸다가 text를 돌려준다 (처음엔 invisible)"""
-        return self.wait.until(EC.visibility_of_element_located((AppiumBy.ID, error_id))).text
 
     def is_checkout_complete(self):
         return self.wait.until(EC.visibility_of_element_located(CHECKOUT_COMPLETE)).is_displayed()
