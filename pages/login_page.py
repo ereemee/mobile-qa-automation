@@ -6,8 +6,9 @@
 from appium.webdriver.common.appiumby import AppiumBy
 from selenium.webdriver.support import expected_conditions as EC
 
-from locators import LOGIN_BTN_ID, MENU_ID, PASSWORD_ID, PRODUCT_ID, USERNAME_ID
+from locators import LOGIN_BTN_ID, MENU_ID, PASSWORD_ID, USERNAME_ID
 from pages.base_page import BasePage
+from pages.products_page import ProductsPage
 
 LOG_IN_MENU = (AppiumBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("Log In")')
 
@@ -34,13 +35,9 @@ class LoginPage(BasePage):
         """아무것도 입력하지 않고 Login 버튼만 누른다"""
         self.wait.until(EC.element_to_be_clickable((AppiumBy.ID, LOGIN_BTN_ID))).click()
 
-    def error_text(self, error_id):
-        """에러 TextView가 보일 때까지 기다렸다가 text를 돌려준다 (처음엔 invisible)"""
-        return self.wait.until(EC.visibility_of_element_located((AppiumBy.ID, error_id))).text
-
     def wait_for_product_list(self):
-        """로그인 성공 후 상품 목록이 나타날 때까지 기다린다"""
-        return self.wait.until(EC.presence_of_all_elements_located((AppiumBy.ID, PRODUCT_ID)))
+        """로그인 성공 후 상품 목록이 나타날 때까지 기다린다 (ProductsPage에 위임)"""
+        return ProductsPage(self.driver).wait_for_products()
 
     def is_log_in_menu_shown(self):
         """메뉴를 열었을 때 Log In 항목이 보이면 True (로그아웃 상태)"""

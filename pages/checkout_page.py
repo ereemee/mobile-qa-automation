@@ -9,11 +9,9 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
 from locators import (
-    ADD_TO_CART_ID,
     ADDRESS1_ID,
     CARD_NAME_ID,
     CARD_NUMBER_ID,
-    CART_BADGE_ID,
     CART_ICON_ID,
     CART_LIST_ID,
     CITY_ID,
@@ -22,11 +20,11 @@ from locators import (
     EXPIRATION_ID,
     FULL_NAME_ID,
     PROCEED_ID,
-    PRODUCT_ID,
     TO_PAYMENT_ID,
     ZIP_ID,
 )
 from pages.base_page import BasePage
+from pages.products_page import ProductsPage
 from testdata import PAYMENT, SHIPPING
 
 PLACE_ORDER = (AppiumBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("Place Order")')
@@ -39,9 +37,8 @@ CHECKOUT_COMPLETE = (
 class CheckoutPage(BasePage):
     def add_first_product_and_checkout(self):
         """첫 상품 담기 → 장바구니 → Proceed To Checkout"""
-        self.wait.until(EC.presence_of_all_elements_located((AppiumBy.ID, PRODUCT_ID)))[0].click()
-        self.wait.until(EC.element_to_be_clickable((AppiumBy.ID, ADD_TO_CART_ID))).click()
-        self.wait.until(EC.text_to_be_present_in_element((AppiumBy.ID, CART_BADGE_ID), "1"))
+        # 상품 열기·담기·뱃지 +1 대기는 ProductsPage 재사용
+        ProductsPage(self.driver).open_first_product().add_to_cart()
         self.driver.find_element(AppiumBy.ID, CART_ICON_ID).click()
         self.wait.until(EC.visibility_of_element_located((AppiumBy.ID, CART_LIST_ID)))
         self.wait.until(EC.element_to_be_clickable((AppiumBy.ID, PROCEED_ID))).click()
