@@ -76,6 +76,16 @@ class CheckoutPage(BasePage):
     def wait_for_payment(self):
         return self.wait.until(EC.visibility_of_element_located((AppiumBy.ID, CARD_NUMBER_ID)))
 
+    def is_payment_shown(self, timeout=3):
+        """결제 정보 화면(카드 번호 입력란)이 timeout초 안에 나타나면 True"""
+        try:
+            WebDriverWait(self.driver, timeout).until(
+                EC.visibility_of_element_located((AppiumBy.ID, CARD_NUMBER_ID))
+            )
+            return True
+        except TimeoutException:
+            return False
+
     def fill_payment(self, payment=PAYMENT):
         self.wait.until(EC.element_to_be_clickable((AppiumBy.ID, CARD_NAME_ID))).send_keys(
             payment["name"]

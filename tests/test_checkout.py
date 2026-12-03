@@ -1,15 +1,18 @@
+import pytest
 from appium.webdriver.common.appiumby import AppiumBy
 
-from locators import CARD_NUMBER_ID, FULL_NAME_ERROR_ID, LOGIN_BTN_ID
+from locators import CARD_NUMBER_ID, FULL_NAME_ERROR_ID, LOGIN_BTN_ID, TO_PAYMENT_ID
 from pages.checkout_page import CheckoutPage
 from pages.login_page import LoginPage
-from testdata import MSG_FULL_NAME_REQUIRED, PAYMENT, VALID_USER
+from testdata import MSG_FULL_NAME_REQUIRED, PAYMENT, SHIPPING, VALID_USER
+
+SHIPPING_FIELDS = ["full_name", "address1", "city", "zip", "country"]
 
 
 def go_to_shipping(driver):
     """비로그인 상태로 결제를 진행하고, 나타난 로그인 화면에서 로그인까지 한다"""
     page = CheckoutPage(driver).add_first_product_and_checkout()
-    LoginPage(driver).login(VALID_USER["username"], VALID_USER["password"])
+    LoginPage(driver, timeout=20).login(VALID_USER["username"], VALID_USER["password"])
     return page
 
 
@@ -41,6 +44,18 @@ def test_shipping_required_fields(driver):
     assert page.error_text(FULL_NAME_ERROR_ID) == MSG_FULL_NAME_REQUIRED
     # 결제 정보 화면으로 넘어가지 않았는지도 확인
     assert not driver.find_elements(AppiumBy.ID, CARD_NUMBER_ID)
+
+
+@pytest.mark.parametrize("field", SHIPPING_FIELDS)
+def test_shipping_field_required(driver, field):
+    """배송지 필드를 하나씩 비우고 To Payment를 누르면 결제 정보 화면으로 넘어가지 않는지 확인"""
+    page = go_to_shipping(driver)
+    page.wait_for_shipping()
+    page.fill_shipping({**SHIPPING, field: ""}).tap_to_payment()
+
+    assert not page.is_payment_shown(), f"{field}를 비웠는데 결제 정보 화면으로 넘어감"
+    # 스크롤 때문에 Full Name 입력란은 화면 밖일 수 있으므로 To Payment 버튼으로 확인
+    assert driver.find_elements(AppiumBy.ID, TO_PAYMENT_ID)
 
 
 def test_shipping_to_payment(driver):
