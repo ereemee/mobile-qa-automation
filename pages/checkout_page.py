@@ -39,7 +39,8 @@ class CheckoutPage(BasePage):
         """첫 상품 담기 → 장바구니 → Proceed To Checkout"""
         # 상품 열기·담기·뱃지 +1 대기는 ProductsPage 재사용
         ProductsPage(self.driver).open_first_product().add_to_cart()
-        self.driver.find_element(AppiumBy.ID, CART_ICON_ID).click()
+        # 뱃지가 바뀐 직후 장바구니 아이콘을 바로 못 찾는 경우가 있어 클릭 가능할 때까지 대기
+        self.wait.until(EC.element_to_be_clickable((AppiumBy.ID, CART_ICON_ID))).click()
         self.wait.until(EC.visibility_of_element_located((AppiumBy.ID, CART_LIST_ID)))
         self.wait.until(EC.element_to_be_clickable((AppiumBy.ID, PROCEED_ID))).click()
         return self
