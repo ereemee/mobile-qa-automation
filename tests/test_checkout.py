@@ -12,7 +12,8 @@ SHIPPING_FIELDS = ["full_name", "address1", "city", "zip", "country"]
 def go_to_shipping(driver):
     """비로그인 상태로 결제를 진행하고, 나타난 로그인 화면에서 로그인까지 한다"""
     page = CheckoutPage(driver).add_first_product_and_checkout()
-    LoginPage(driver, timeout=20).login(VALID_USER["username"], VALID_USER["password"])
+    # 느린 에뮬레이터에서 장바구니 → 로그인 화면 전환이 20초를 넘길 때가 있어 30초로 늘림
+    LoginPage(driver, timeout=30).login(VALID_USER["username"], VALID_USER["password"])
     return page
 
 

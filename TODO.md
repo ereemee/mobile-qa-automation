@@ -42,10 +42,11 @@
 - [x] ProductsPage(pages/products_page.py) 추가 — test_app.py의 get_cart_count·장바구니 담기를 POM으로 이동
 - [x] Page Object Model 구조로 리팩터링 완료 (test_app·test_login·test_checkout 모두 pages/ 사용)
 - [x] CheckoutPage의 상품 담기 단계를 ProductsPage 재사용으로 바꾸기
+- [x] 배송지 필드별(이름·주소·도시·우편번호·국가) 하나씩 비웠을 때 에러 검증 (pytest.mark.parametrize)
+- [x] ruff format 오류 수정 (checkout_page.py·test_checkout.py 파일 끝 줄바꿈)
 
 ## 다음 할 일
 - [ ] AWS Device Farm 등 클라우드 디바이스 팜 연동 검토
-- [ ] 배송지 필드별(이름·주소·도시·우편번호·국가) 하나씩 비웠을 때 에러 검증 (pytest.mark.parametrize)
 - [ ] 입력한 배송지·결제 정보가 주문 확인(Review Order) 화면에 그대로 표시되는지 검증
 - [ ] README 트러블슈팅 추가 (재시작 테스트 메뉴 TimeoutException, fixture AccessibilityNodeInfo 타임아웃)
 - [ ] 결제 정보 필드별(이름·카드 번호·유효기간·CVV) 하나씩 비웠을 때 에러 검증 (pytest.mark.parametrize)
