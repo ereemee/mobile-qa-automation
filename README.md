@@ -176,12 +176,12 @@ mobile-qa-automation/
 ### 7. 필드별 parametrize 실행 중 로그인 화면 대기 `TimeoutException`
 - **문제**: `test_shipping_field_required`의 일부 케이스(city)가 `go_to_shipping`에서 로그인 화면을 기다리다 타임아웃
 - **원인**: 에뮬레이터가 느려(5개 케이스 실행에 약 12분) 장바구니 → 로그인 화면 전환이 기본 대기 시간(10초)을 넘김
-- **해결**: `BasePage`의 `timeout` 매개변수를 이용해 `go_to_shipping`에서만 `LoginPage(driver, timeout=20)`으로 로그인 화면 대기를 20초로 늘림
+- **해결**: `BasePage`의 `timeout` 매개변수를 이용해 `go_to_shipping`에서만 로그인 화면 대기를 늘림. 처음에 20초로 늘렸지만 그래도 넘기는 경우가 있어 `LoginPage(driver, timeout=30)`으로 다시 늘림
 
 ### 8. 에뮬레이터가 느려져 fixture 단계에서 연속 실패 (AccessibilityNodeInfo 타임아웃·UiAutomator2 서버 설치 실패)
 - **문제**: parametrize 4개 케이스가 모두 테스트 시작 전(setup)에 실패. 상품 목록 대기 30초 재시도도 소용없었고, 한 케이스는 `adb install`로 UiAutomator2 서버를 설치하다 실패
 - **원인**: 장시간 실행으로 에뮬레이터가 과부하 상태가 되어 화면 요소 정보를 돌려주지 못함 (코드 문제가 아니라 실행 환경 문제)
-- **해결**: (실제로 효과 있었던 것: UiAutomator2 서버 삭제·adb 재시작·Cold Boot·애니메이션 끄기 등)
+- **해결**: 에뮬레이터 Cold Boot 후 정상 실행
 
 ### 9. 결제 흐름에서 가끔 장바구니 아이콘을 못 찾아 `NoSuchElementException`
 - **문제**: 같은 흐름을 쓰는 parametrize 4개 케이스 중 1개만 `add_first_product_and_checkout`의 장바구니 아이콘 클릭에서 실패
