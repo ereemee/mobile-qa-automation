@@ -121,7 +121,7 @@ mobile-qa-automation/
 ├── tests/
 │   ├── test_app.py        # 앱 실행 / 상품 상세 / 장바구니 테스트
 │   ├── test_login.py      # 로그인 성공 / 실패 / 잠금 계정 / 재시작 테스트
-│   └── test_checkout.py   # 결제 흐름 테스트 (로그인 → 배송지 → 결제 정보 → 주문 완료, 배송지 필수값)
+│   └── test_checkout.py   # 결제 흐름 테스트 (로그인 → 배송지 → 결제 정보 → 주문 완료, 필드별 필수값)
 ├── docs/
 │   └── images/            # README용 실행 결과 이미지
 ├── screenshots/           # 테스트 실패 시 자동 생성 (git 제외)
@@ -168,5 +168,25 @@ mobile-qa-automation/
 - **원인**: 스크린샷 클릭은 앱을 조작하지 않고 요소만 선택함. Inspector도 하나의 Appium 세션을 사용함
 - **해결**: 화면 이동은 에뮬레이터에서 직접 하고, pytest 실행 전에는 Inspector 세션을 닫음
 
+### 6. 느린 에뮬레이터에서 상품 목록 대기 중 `AccessibilityNodeInfo` 타임아웃
+- **문제**: 앱 재시작 직후 상품 목록을 기다리다가 AccessibilityNodeInfo 타임아웃(`WebDriverException`)으로 테스트가 시작도 못 하고 실패
+- **원인**: 느린 에뮬레이터에서 화면 요소 정보를 가져오는 데 시간이 걸려, 상품 목록이 그려지기 전의 조회가 예외로 끝남
+- **해결**: `conftest.py`의 `restart_app`에서 `WebDriverWait(drv, 30, ignored_exceptions=[WebDriverException])`로 기다려, 그 예외가 나도 바로 실패하지 않고 최대 30초 다시 시도
+
+### 7. 필드별 parametrize 실행 중 로그인 화면 대기 `TimeoutException`
+- **문제**: `test_shipping_field_required`의 일부 케이스(city)가 `go_to_shipping`에서 로그인 화면을 기다리다 타임아웃
+- **원인**: 에뮬레이터가 느려(5개 케이스 실행에 약 12분) 장바구니 → 로그인 화면 전환이 기본 대기 시간(10초)을 넘김
+- **해결**: `BasePage`의 `timeout` 매개변수를 이용해 `go_to_shipping`에서만 `LoginPage(driver, timeout=20)`으로 로그인 화면 대기를 20초로 늘림
+
+### 8. 에뮬레이터가 느려져 fixture 단계에서 연속 실패 (AccessibilityNodeInfo 타임아웃·UiAutomator2 서버 설치 실패)
+- **문제**: parametrize 4개 케이스가 모두 테스트 시작 전(setup)에 실패. 상품 목록 대기 30초 재시도도 소용없었고, 한 케이스는 `adb install`로 UiAutomator2 서버를 설치하다 실패
+- **원인**: 장시간 실행으로 에뮬레이터가 과부하 상태가 되어 화면 요소 정보를 돌려주지 못함 (코드 문제가 아니라 실행 환경 문제)
+- **해결**: (실제로 효과 있었던 것: UiAutomator2 서버 삭제·adb 재시작·Cold Boot·애니메이션 끄기 등)
+
+### 9. 결제 흐름에서 가끔 장바구니 아이콘을 못 찾아 `NoSuchElementException`
+- **문제**: 같은 흐름을 쓰는 parametrize 4개 케이스 중 1개만 `add_first_product_and_checkout`의 장바구니 아이콘 클릭에서 실패
+- **원인**: 뱃지 숫자 +1을 기다린 직후 장바구니 아이콘을 대기 없이 `find_element`로 한 번만 찾아서, 화면이 다시 그려지는 순간에는 요소를 못 찾음
+- **해결**: 다른 단계와 같이 `wait.until(EC.element_to_be_clickable(...))`로 클릭 가능할 때까지 기다린 뒤 클릭
+
 ## 앞으로 할 일
-[TODO.md](TODO.md) 참고 — 배송지·결제 정보 필드별 필수값 검증(parametrize), 주문 확인 화면 표시값 검증, 클라우드 디바이스 팜(AWS Device Farm 등) 연동 검토 예정
+[TODO.md](TODO.md) 참고 — 주문 확인(Review Order) 화면 표시값 검증, 느린 테스트 마커 분리, 클라우드 디바이스 팜(AWS Device Farm 등) 연동 검토 예정

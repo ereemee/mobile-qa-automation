@@ -51,3 +51,5 @@
 - [ ] 입력한 배송지·결제 정보가 주문 확인(Review Order) 화면에 그대로 표시되는지 검증
 - [ ] README 트러블슈팅 추가 (재시작 테스트 메뉴 TimeoutException, fixture AccessibilityNodeInfo 타임아웃)
 - [ ] 로그인 후 상품 목록 대기(LoginPage.wait_for_product_list)를 ProductsPage.wait_for_products로 통일
+- [ ] 느린 parametrize 테스트에 pytest 마커(smoke / regression) 붙여서 빠른 실행과 전체 실행 분리
+- [ ] 결제 정보 parametrize에서 xfail된 필드가 있으면 앱 동작을 README에 정리
