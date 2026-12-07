@@ -17,7 +17,7 @@ def go_to_shipping(driver):
     LoginPage(driver, timeout=30).login(VALID_USER["username"], VALID_USER["password"])
     return page
 
-
+@pytest.mark.smoke
 def test_checkout_requires_login(driver):
     """비로그인 상태로 결제를 진행하면 로그인 후 배송지 입력 화면으로 이동하는지 확인"""
     page = go_to_shipping(driver)
@@ -35,7 +35,7 @@ def test_checkout_when_logged_in(driver):
     # 로그인 화면을 거치지 않았는지 확인
     assert not driver.find_elements(AppiumBy.ID, LOGIN_BTN_ID)
 
-
+@pytest.mark.regression
 def test_shipping_required_fields(driver):
     """배송지를 비우고 To Payment를 누르면 필수값 에러가 보이는지 확인"""
     page = go_to_shipping(driver)
@@ -48,6 +48,7 @@ def test_shipping_required_fields(driver):
     assert not driver.find_elements(AppiumBy.ID, CARD_NUMBER_ID)
 
 
+@pytest.mark.regression
 @pytest.mark.parametrize("field", SHIPPING_FIELDS)
 def test_shipping_field_required(driver, field):
     """배송지 필드를 하나씩 비우고 To Payment를 누르면 결제 정보 화면으로 넘어가지 않는지 확인"""
@@ -66,7 +67,7 @@ def test_shipping_to_payment(driver):
     page.fill_shipping().tap_to_payment()
     assert page.wait_for_payment().is_displayed()
 
-
+@pytest.mark.smoke
 def test_checkout_complete(driver):
     """결제 정보를 입력하고 주문하면 Checkout Complete 화면이 보이는지 확인"""
     page = go_to_shipping(driver)
@@ -74,6 +75,7 @@ def test_checkout_complete(driver):
     assert page.is_checkout_complete()
 
 
+@pytest.mark.regression
 @pytest.mark.parametrize("field", PAYMENT_FIELDS)
 def test_payment_required_fields(driver, field):
     """결제 정보 필드를 하나씩 비우고 Review Order를 누르면 주문 확인 화면으로 안 넘어가는지 확인"""

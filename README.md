@@ -81,6 +81,10 @@ Remove-Item Env:DEVICE_NAME, Env:APPIUM_SERVER
 > Appium Inspector 세션이 열려 있으면 테스트 세션과 충돌하므로, 실행 전에 Inspector 세션을 닫아 주세요.
 > 실행이 끝나면 reports/report.html에 HTML 리포트가 생성되고, 실패한 테스트에는 그 순간의 화면이 첨부됩니다. (start reports\report.html)
 
+# 마커로 골라 실행 (smoke: 핵심 흐름 6개 / regression: 필드별 검증 등 오래 걸리는 테스트)
+python -m pytest -m smoke
+python -m pytest -m "not regression"
+
 ## 코드 품질 (lint / CI)
 `main` 브랜치에 push하거나 Pull Request를 만들면 GitHub Actions(`.github/workflows/lint.yml`)가 ruff로 lint와 포맷을 자동으로 검사합니다. Python 버전은 `.python-version` 파일을 CI와 함께 사용합니다. Appium 테스트는 에뮬레이터가 필요하므로 CI에서는 정적 검사만 실행합니다.
 
