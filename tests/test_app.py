@@ -3,10 +3,12 @@ import pytest
 from conftest import APP_PACKAGE
 from pages.products_page import ProductsPage
 
+
 @pytest.mark.smoke
 def test_app_launches(driver):
     """앱이 실행되고 현재 화면이 샘플 앱인지 확인"""
     assert driver.current_package == APP_PACKAGE
+
 
 @pytest.mark.smoke
 def test_open_product_detail(driver):
@@ -15,6 +17,7 @@ def test_open_product_detail(driver):
     assert len(page.wait_for_products()) > 0, "상품 목록이 비어 있음"
     page.open_first_product()
     assert page.add_to_cart_button().is_displayed()
+
 
 @pytest.mark.smoke
 def test_add_to_cart(driver):

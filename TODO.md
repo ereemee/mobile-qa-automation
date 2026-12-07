@@ -46,9 +46,13 @@
 - [x] 배송지 필드별(이름·주소·도시·우편번호·국가) 하나씩 비웠을 때 결제 화면으로 안 넘어가는지 검증 (parametrize 5개 케이스, 로그인 대기 20초)
 - [x] 결제 정보 필드별(이름·카드 번호·유효기간·CVV) 하나씩 비웠을 때 에러 검증 (pytest.mark.parametrize)
 - [x] README 트러블슈팅 추가 (6~9번: AccessibilityNodeInfo 타임아웃, 로그인 대기, 에뮬레이터 과부하, 장바구니 아이콘 대기)
+- [x] pytest 마커(smoke / regression)로 빠른 실행과 전체 실행 분리 (--strict-markers)
 
 ## 다음 할 일
 - [ ] AWS Device Farm 등 클라우드 디바이스 팜 연동 검토
 - [ ] 입력한 배송지·결제 정보가 주문 확인(Review Order) 화면에 그대로 표시되는지 검증
 - [ ] 로그인 후 상품 목록 대기(LoginPage.wait_for_product_list)를 ProductsPage.wait_for_products로 통일
 - [ ] 느린 parametrize 테스트에 pytest 마커(smoke / regression) 붙여서 빠른 실행과 전체 실행 분리
+- [ ] 로그인 후 상품 목록 대기(LoginPage.wait_for_product_list)를 ProductsPage.wait_for_products로 통일
+- [ ] place_order가 go_to_review_order를 재사용하도록 CheckoutPage 정리
+- [ ] README에 smoke / 전체 실행 소요 시간 비교 기록

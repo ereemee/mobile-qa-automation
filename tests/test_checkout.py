@@ -17,6 +17,7 @@ def go_to_shipping(driver):
     LoginPage(driver, timeout=30).login(VALID_USER["username"], VALID_USER["password"])
     return page
 
+
 @pytest.mark.smoke
 def test_checkout_requires_login(driver):
     """비로그인 상태로 결제를 진행하면 로그인 후 배송지 입력 화면으로 이동하는지 확인"""
@@ -34,6 +35,7 @@ def test_checkout_when_logged_in(driver):
     assert page.wait_for_shipping().is_displayed()
     # 로그인 화면을 거치지 않았는지 확인
     assert not driver.find_elements(AppiumBy.ID, LOGIN_BTN_ID)
+
 
 @pytest.mark.regression
 def test_shipping_required_fields(driver):
@@ -66,6 +68,7 @@ def test_shipping_to_payment(driver):
     page = go_to_shipping(driver)
     page.fill_shipping().tap_to_payment()
     assert page.wait_for_payment().is_displayed()
+
 
 @pytest.mark.smoke
 def test_checkout_complete(driver):

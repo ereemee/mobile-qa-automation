@@ -11,6 +11,7 @@ from testdata import (
     VALID_USER,
 )
 
+
 @pytest.mark.smoke
 def test_login_success(driver):
     """올바른 계정으로 로그인하면 상품 목록 화면으로 이동하는지 확인"""
