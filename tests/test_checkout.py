@@ -4,6 +4,7 @@ from appium.webdriver.common.appiumby import AppiumBy
 from locators import CARD_NUMBER_ID, FULL_NAME_ERROR_ID, LOGIN_BTN_ID, TO_PAYMENT_ID
 from pages.checkout_page import CheckoutPage
 from pages.login_page import LoginPage
+from pages.products_page import ProductsPage
 from testdata import MSG_FULL_NAME_REQUIRED, PAYMENT, SHIPPING, VALID_USER
 
 SHIPPING_FIELDS = ["full_name", "address1", "city", "zip", "country"]
@@ -29,7 +30,7 @@ def test_checkout_when_logged_in(driver):
     """로그인 상태로 결제를 진행하면 로그인 화면 없이 배송지 입력 화면으로 이동하는지 확인"""
     login_page = LoginPage(driver).open_from_menu()
     login_page.login(VALID_USER["username"], VALID_USER["password"])
-    login_page.wait_for_product_list()
+    ProductsPage(driver).wait_for_products()
 
     page = CheckoutPage(driver).add_first_product_and_checkout()
     assert page.wait_for_shipping().is_displayed()
@@ -90,3 +91,16 @@ def test_payment_required_fields(driver, field):
     # → 주문 확인 화면으로 넘어가지 않고 결제 정보 화면에 남아 있는지로 검증
     assert not page.is_review_order_shown(), f"{field}를 비웠는데 주문 확인 화면으로 넘어감"
     assert page.wait_for_payment().is_displayed()
+
+
+@pytest.mark.regression
+def test_review_order_shows_entered_info(driver):
+    """배송지·결제 정보를 입력하고 Review Order를 누르면
+    입력한 배송지가 주문 확인 화면에 보이는지 확인"""
+    page = go_to_shipping(driver)
+    page.fill_shipping().tap_to_payment().wait_for_payment()
+    page.fill_payment().go_to_review_order()
+
+    for key in ["full_name", "address1", "city", "country"]:
+        value = SHIPPING[key]
+        assert page.has_text(value), f"주문 확인 화면에 {key}({value})가 보이지 않음"

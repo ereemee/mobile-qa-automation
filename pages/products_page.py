@@ -4,16 +4,23 @@
 """
 
 from appium.webdriver.common.appiumby import AppiumBy
+from selenium.common.exceptions import WebDriverException
 from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.support.ui import WebDriverWait
 
 from locators import ADD_TO_CART_ID, CART_BADGE_ID, PRODUCT_ID
 from pages.base_page import BasePage
 
 
 class ProductsPage(BasePage):
-    def wait_for_products(self):
-        """상품 목록이 나타날 때까지 기다렸다가 상품 요소 목록을 돌려준다"""
-        return self.wait.until(EC.presence_of_all_elements_located((AppiumBy.ID, PRODUCT_ID)))
+    def wait_for_products(self, timeout=30):
+        """상품 목록이 나타날 때까지 기다렸다가 상품 요소 목록을 돌려준다.
+        로그인 직후처럼 목록이 늦게 그려지거나 AccessibilityNodeInfo 타임아웃이
+        잠깐 나도 바로 실패하지 않고 timeout초 동안 다시 시도한다 (restart_app과 같은 방식)"""
+        return WebDriverWait(self.driver, timeout, ignored_exceptions=[WebDriverException]).until(
+            EC.presence_of_all_elements_located((AppiumBy.ID, PRODUCT_ID)),
+            message=f"상품 목록이 {timeout}초 안에 나타나지 않음",
+        )
 
     def open_first_product(self):
         """첫 번째 상품을 눌러 상세 화면으로 이동한다"""

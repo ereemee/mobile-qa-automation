@@ -101,8 +101,23 @@ class CheckoutPage(BasePage):
         self.scroll_to_text("Review Order").click()
         return self
 
-    def place_order(self):
+    def go_to_review_order(self):
+        """Review Order를 누르고 주문 확인 화면(Place Order 버튼)이 보일 때까지 기다린다"""
         self.scroll_to_text("Review Order").click()
+        self.wait.until(EC.visibility_of_element_located(PLACE_ORDER))
+        return self
+
+    def has_text(self, text, timeout=5):
+        """화면에 text를 포함한 요소가 timeout초 안에 있으면 True"""
+        locator = (AppiumBy.ANDROID_UIAUTOMATOR, f'new UiSelector().textContains("{text}")')
+        try:
+            WebDriverWait(self.driver, timeout).until(EC.presence_of_element_located(locator))
+            return True
+        except TimeoutException:
+            return False
+
+    def place_order(self):
+        self.go_to_review_order()
         self.wait.until(EC.element_to_be_clickable(PLACE_ORDER)).click()
 
     def is_checkout_complete(self):
