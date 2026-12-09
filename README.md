@@ -33,6 +33,7 @@ Python + pytest + Appium(UiAutomator2)으로 Sauce Labs 데모 앱(Android)의 �
 | `test_checkout_when_logged_in` | 메뉴에서 먼저 로그인한 뒤 결제를 진행하면 로그인 화면 없이 바로 배송지 입력 화면으로 이동하는지 확인 |
 | `test_payment_required_fields` | 결제 정보 필드(이름·카드 번호·유효기간·CVV)를 하나씩 비우고 Review Order를 누르면 주문 확인(Place Order) 화면으로 넘어가지 않고 결제 정보 화면에 남는지 확인 (`pytest.mark.parametrize` 4개 케이스, 앱은 에러 문구 없이 입력란 테두리만 빨갛게 표시) |
 | `test_shipping_field_required` | 배송지 필드(이름·주소·도시·우편번호·국가)를 하나씩 비우고 To Payment를 누르면 결제 정보 화면으로 넘어가지 않는지 확인 (`pytest.mark.parametrize` 5개 케이스) |
+| `test_review_order_shows_entered_info` | 배송지·결제 정보를 입력하고 Review Order로 이동하면 입력한 이름·주소·도시·국가가 주문 확인 화면에 그대로 표시되는지 확인 |
 
 모든 테스트는 `conftest.py`의 `driver` fixture를 사용합니다. 테스트마다 앱을 종료(`terminate_app`)했다가 다시 실행(`activate_app`)하고, 앱이 화면 맨 앞에 오고 상품 목록이 나타날 때까지 기다린 뒤 시작합니다. 그래서 각 테스트가 항상 첫 화면(상품 목록)에서 독립적으로 실행됩니다.
 

@@ -9,6 +9,7 @@ from testdata import MSG_FULL_NAME_REQUIRED, PAYMENT, SHIPPING, VALID_USER
 
 SHIPPING_FIELDS = ["full_name", "address1", "city", "zip", "country"]
 PAYMENT_FIELDS = ["name", "card_number", "expiration", "cvv"]
+REVIEW_FIELDS = ["full_name", "address1", "city", "country"]
 
 
 def go_to_shipping(driver):
@@ -101,6 +102,6 @@ def test_review_order_shows_entered_info(driver):
     page.fill_shipping().tap_to_payment().wait_for_payment()
     page.fill_payment().go_to_review_order()
 
-    for key in ["full_name", "address1", "city", "country"]:
+    for key in REVIEW_FIELDS:
         value = SHIPPING[key]
         assert page.has_text(value), f"주문 확인 화면에 {key}({value})가 보이지 않음"

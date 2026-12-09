@@ -48,9 +48,12 @@
 - [x] README 트러블슈팅 추가 (6~9번: AccessibilityNodeInfo 타임아웃, 로그인 대기, 에뮬레이터 과부하, 장바구니 아이콘 대기)
 - [x] pytest 마커(smoke / regression)로 빠른 실행과 전체 실행 분리 (--strict-markers)
 - [x] 로그인 후 상품 목록 대기(LoginPage.wait_for_product_list)를 ProductsPage.wait_for_products로 통일
+- [x] 상품 목록 대기를 ProductsPage.wait_for_products로 통일 (LoginPage.wait_for_product_list 제거)
+- [x] 입력한 배송지(이름·주소·도시·국가)가 주문 확인(Review Order) 화면에 표시되는지 검증
+- [x] place_order가 go_to_review_order를 재사용하도록 CheckoutPage 정리
 
 ## 다음 할 일
-- [ ] AWS Device Farm 등 클라우드 디바이스 팜 연동 검토
-- [ ] 입력한 배송지·결제 정보가 주문 확인(Review Order) 화면에 그대로 표시되는지 검증
-- [ ] place_order가 go_to_review_order를 재사용하도록 CheckoutPage 정리
+- [ ] 주문 확인 화면의 카드 번호 마스킹 표시 검증 (Inspector 확인 결과에 따라)
 - [ ] README에 smoke / 전체 실행 소요 시간 비교 기록
+- [ ] .gitignore에 page_source*.xml 추가 (Inspector 디버그 파일 제외)
+- [ ] AWS Device Farm 등 클라우드 디바이스 팜 연동 검토
