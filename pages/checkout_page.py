@@ -55,9 +55,11 @@ class CheckoutPage(BasePage):
             f'.scrollIntoView(new UiSelector().text("{text}"))',
         )
 
-    def wait_for_shipping(self):
-        """배송지 입력 화면(Full Name 입력란)이 보일 때까지 기다린다"""
-        return self.wait.until(EC.visibility_of_element_located((AppiumBy.ID, FULL_NAME_ID)))
+    def wait_for_shipping(self, timeout=None):
+        """배송지 입력 화면(Full Name 입력란)이 보일 때까지 기다린다.
+        로그인 직후처럼 화면 전환이 느릴 때는 timeout(초)을 늘려서 쓴다"""
+        wait = WebDriverWait(self.driver, timeout) if timeout else self.wait
+        return wait.until(EC.visibility_of_element_located((AppiumBy.ID, FULL_NAME_ID)))
 
     def fill_shipping(self, shipping=SHIPPING):
         self.wait.until(EC.element_to_be_clickable((AppiumBy.ID, FULL_NAME_ID))).send_keys(

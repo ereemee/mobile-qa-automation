@@ -13,27 +13,28 @@ Python + pytest + Appium(UiAutomator2)으로 Sauce Labs 데모 앱(Android)의 �
 | 대기 처리 | Selenium `WebDriverWait` + `expected_conditions` (명시적 대기) |
 | 테스트 대상 | Sauce Labs My Demo App (`com.saucelabs.mydemoapp.android`) |
 | 실행 환경 | Windows, PowerShell, Android Emulator (`emulator-5554`) |
+| 리포트 | pytest-html (실패 시 화면 캡처 첨부) |
 | 코드 품질 / CI | ruff (lint·포맷 검사), GitHub Actions, pre-commit hook |
 
 ## 테스트 범위
-| 테스트 | 검증 내용 |
-| --- | --- |
-| `test_app_launches` | 앱이 실행되고 현재 화면이 샘플 앱(`com.saucelabs.mydemoapp.android`)인지 확인 |
-| `test_open_product_detail` | 첫 번째 상품을 눌러 상세 화면의 장바구니(Add To Cart) 버튼이 보이는지 확인 |
-| `test_add_to_cart` | 상품을 장바구니에 담으면 장바구니 뱃지 숫자가 담기 전보다 1 늘어나는지 확인 |
-| `test_login_success` | 메뉴 → Log In 화면에서 올바른 계정으로 로그인하면 상품 목록 화면으로 이동하는지 확인 |
-| `test_login_empty_username` | 아이디 없이 Login을 누르면 "Username is required" 에러 메시지가 보이는지 확인 |
-| `test_login_empty_password` | 비밀번호 없이 Login을 누르면 비밀번호 필수 에러 메시지가 보이는지 확인 |
-| `test_login_locked_account` | 잠긴 계정으로 로그인하면 "Sorry this user has been locked out." 에러 메시지가 보이는지 확인 |
-| `test_login_state_resets_after_restart` | 로그인 후 앱을 재시작하면 로그아웃 상태(메뉴에 Log In 표시)로 돌아오는지 확인 |
-| `test_checkout_requires_login` | 비로그인 상태로 결제를 진행하면 로그인 후 배송지 입력 화면으로 이동하는지 확인 |
-| `test_shipping_required_fields` | 배송지를 비워 두고 To Payment를 누르면 필수값 에러 메시지가 보이고 결제 화면으로 넘어가지 않는지 확인 |
-| `test_shipping_to_payment` | 로그인 후 배송지를 입력하고 To Payment를 누르면 결제 정보(카드 번호 입력) 화면으로 이동하는지 확인 |
-| `test_checkout_complete` | 배송지·결제 정보를 입력하고 Review Order → Place Order를 누르면 Checkout Complete 화면이 보이는지 확인 |
-| `test_checkout_when_logged_in` | 메뉴에서 먼저 로그인한 뒤 결제를 진행하면 로그인 화면 없이 바로 배송지 입력 화면으로 이동하는지 확인 |
-| `test_payment_required_fields` | 결제 정보 필드(이름·카드 번호·유효기간·CVV)를 하나씩 비우고 Review Order를 누르면 주문 확인(Place Order) 화면으로 넘어가지 않고 결제 정보 화면에 남는지 확인 (`pytest.mark.parametrize` 4개 케이스, 앱은 에러 문구 없이 입력란 테두리만 빨갛게 표시) |
-| `test_shipping_field_required` | 배송지 필드(이름·주소·도시·우편번호·국가)를 하나씩 비우고 To Payment를 누르면 결제 정보 화면으로 넘어가지 않는지 확인 (`pytest.mark.parametrize` 5개 케이스) |
-| `test_review_order_shows_entered_info` | 배송지·결제 정보를 입력하고 Review Order로 이동하면 입력한 이름·주소·도시·국가가 주문 확인 화면에 그대로 표시되는지 확인 |
+| 테스트 | 마커 | 검증 내용 |
+| --- | --- | --- |
+| `test_app_launches` | smoke | 앱이 실행되고 현재 화면이 샘플 앱(`com.saucelabs.mydemoapp.android`)인지 확인 |
+| `test_open_product_detail` | smoke | 첫 번째 상품을 눌러 상세 화면의 장바구니(Add To Cart) 버튼이 보이는지 확인 |
+| `test_add_to_cart` | smoke | 상품을 장바구니에 담으면 장바구니 뱃지 숫자가 담기 전보다 1 늘어나는지 확인 |
+| `test_login_success` | smoke | 메뉴 → Log In 화면에서 올바른 계정으로 로그인하면 상품 목록 화면으로 이동하는지 확인 |
+| `test_login_empty_username` | - | 아이디 없이 Login을 누르면 "Username is required" 에러 메시지가 보이는지 확인 |
+| `test_login_empty_password` | - | 비밀번호 없이 Login을 누르면 비밀번호 필수 에러 메시지가 보이는지 확인 |
+| `test_login_locked_account` | - | 잠긴 계정으로 로그인하면 "Sorry this user has been locked out." 에러 메시지가 보이는지 확인 |
+| `test_login_state_resets_after_restart` | - | 로그인 후 앱을 재시작하면 로그아웃 상태(메뉴에 Log In 표시)로 돌아오는지 확인 |
+| `test_checkout_requires_login` | smoke | 비로그인 상태로 결제를 진행하면 로그인 후 배송지 입력 화면으로 이동하는지 확인 |
+| `test_shipping_required_fields` | regression | 배송지를 비워 두고 To Payment를 누르면 필수값 에러 메시지가 보이고 결제 화면으로 넘어가지 않는지 확인 |
+| `test_shipping_to_payment` | - | 로그인 후 배송지를 입력하고 To Payment를 누르면 결제 정보(카드 번호 입력) 화면으로 이동하는지 확인 |
+| `test_checkout_complete` | smoke | 배송지·결제 정보를 입력하고 Review Order → Place Order를 누르면 Checkout Complete 화면이 보이는지 확인 |
+| `test_checkout_when_logged_in` | - | 메뉴에서 먼저 로그인한 뒤 결제를 진행하면 로그인 화면 없이 바로 배송지 입력 화면으로 이동하는지 확인 |
+| `test_payment_required_fields` | regression | 결제 정보 필드(이름·카드 번호·유효기간·CVV)를 하나씩 비우고 Review Order를 누르면 주문 확인(Place Order) 화면으로 넘어가지 않고 결제 정보 화면에 남는지 확인 (`pytest.mark.parametrize` 4개 케이스, 앱은 에러 문구 없이 입력란 테두리만 빨갛게 표시) |
+| `test_shipping_field_required` | regression | 배송지 필드(이름·주소·도시·우편번호·국가)를 하나씩 비우고 To Payment를 누르면 결제 정보 화면으로 넘어가지 않는지 확인 (`pytest.mark.parametrize` 5개 케이스) |
+| `test_review_order_shows_entered_info` | regression | 배송지·결제 정보를 입력하고 Review Order로 이동하면 입력한 이름·주소·도시·국가가 주문 확인 화면에 그대로 표시되는지 확인 |
 
 모든 테스트는 `conftest.py`의 `driver` fixture를 사용합니다. 테스트마다 앱을 종료(`terminate_app`)했다가 다시 실행(`activate_app`)하고, 앱이 화면 맨 앞에 오고 상품 목록이 나타날 때까지 기다린 뒤 시작합니다. 그래서 각 테스트가 항상 첫 화면(상품 목록)에서 독립적으로 실행됩니다.
 
@@ -76,15 +77,23 @@ python -m pytest
 
 # 환경변수를 지워서 기본값으로 되돌리기
 Remove-Item Env:DEVICE_NAME, Env:APPIUM_SERVER
-```
-> `pytest.ini`에 `testpaths = tests`, `pythonpath = .`, `addopts = -v --html=reports/report.html --self-contained-html`가 설정되어 있어서 `tests/` 폴더의 테스트가 상세 모드로 실행되고, 테스트에서 `locators`·`testdata`를 바로 import할 수 있습니다.
-> 환경변수 `DEVICE_NAME`, `APPIUM_SERVER`를 지정하지 않으면 기본값(`emulator-5554`, `http://127.0.0.1:4723`)으로 실행됩니다.
-> Appium Inspector 세션이 열려 있으면 테스트 세션과 충돌하므로, 실행 전에 Inspector 세션을 닫아 주세요.
-> 실행이 끝나면 reports/report.html에 HTML 리포트가 생성되고, 실패한 테스트에는 그 순간의 화면이 첨부됩니다. (start reports\report.html)
 
 # 마커로 골라 실행 (smoke: 핵심 흐름 6개 / regression: 필드별 검증 등 오래 걸리는 테스트)
 python -m pytest -m smoke
 python -m pytest -m "not regression"
+```
+> `pytest.ini`에 `testpaths = tests`, `pythonpath = .`, `addopts = -v --strict-markers --html=reports/report.html --self-contained-html`와 `smoke`·`regression` 마커가 설정되어 있어서 `tests/` 폴더의 테스트가 상세 모드로 실행되고, 테스트에서 `locators`·`testdata`를 바로 import할 수 있습니다. `--strict-markers` 때문에 등록하지 않은 마커를 쓰면 바로 에러가 납니다.
+> 환경변수 `DEVICE_NAME`, `APPIUM_SERVER`를 지정하지 않으면 기본값(`emulator-5554`, `http://127.0.0.1:4723`)으로 실행됩니다.
+> Appium Inspector 세션이 열려 있으면 테스트 세션과 충돌하므로, 실행 전에 Inspector 세션을 닫아 주세요.
+> 실행이 끝나면 `reports/report.html`에 HTML 리포트가 생성되고, 실패한 테스트에는 그 순간의 화면이 첨부됩니다. (`start reports\report.html`)
+
+### 실행 소요 시간 (로컬 에뮬레이터 기준)
+| 실행 명령 | 테스트 수 | 소요 시간 |
+| --- | --- | --- |
+| `python -m pytest -m smoke` | 6 | 약 9분 41초 |
+| `python -m pytest` (전체) | 23 | 약 ○분 ○초 |
+
+> pytest 마지막 줄(`=== 6 passed in 123.45s ===`)의 시간을 옮겨 적었습니다. 에뮬레이터 성능에 따라 달라집니다.
 
 ## 코드 품질 (lint / CI)
 `main` 브랜치에 push하거나 Pull Request를 만들면 GitHub Actions(`.github/workflows/lint.yml`)가 ruff로 lint와 포맷을 자동으로 검사합니다. Python 버전은 `.python-version` 파일을 CI와 함께 사용합니다. Appium 테스트는 에뮬레이터가 필요하므로 CI에서는 정적 검사만 실행합니다.
@@ -134,7 +143,7 @@ mobile-qa-automation/
 ├── conftest.py            # driver fixture (capability 설정, 앱 재시작·대기, 세션 종료), 실패 시 스크린샷 hook
 ├── locators.py            # 공통 locator(resource-id) 모음
 ├── testdata.py            # 테스트 계정·배송지·결제 정보·기대 메시지
-├── pytest.ini             # pytest 설정 (testpaths, pythonpath, -v, html 리포트)
+├── pytest.ini             # pytest 설정 (testpaths, pythonpath, -v, html 리포트, smoke·regression 마커)
 ├── ruff.toml              # ruff 검사 규칙 설정
 ├── requirements.txt       # Python 의존성 (버전 고정)
 ├── requirements-dev.txt   # 개발용 도구 (ruff, 버전 고정)
@@ -194,4 +203,6 @@ mobile-qa-automation/
 - **해결**: 다른 단계와 같이 `wait.until(EC.element_to_be_clickable(...))`로 클릭 가능할 때까지 기다린 뒤 클릭
 
 ## 앞으로 할 일
-[TODO.md](TODO.md) 참고 — 주문 확인(Review Order) 화면 표시값 검증, 느린 테스트 마커 분리, 클라우드 디바이스 팜(AWS Device Farm 등) 연동 검토 예정
+자세한 진행 상황은 [TODO.md](TODO.md)에서 관리합니다.
+- 주문 확인 화면의 카드 번호 마스킹 표시 검증
+- AWS Device Farm 등 클라우드 디바이스 팜 연동 검토

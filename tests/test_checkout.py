@@ -17,6 +17,8 @@ def go_to_shipping(driver):
     page = CheckoutPage(driver).add_first_product_and_checkout()
     # 느린 에뮬레이터에서 장바구니 → 로그인 화면 전환이 20초를 넘길 때가 있어 30초로 늘림
     LoginPage(driver, timeout=30).login(VALID_USER["username"], VALID_USER["password"])
+    # 로그인 → 배송지 화면 전환도 느릴 수 있어 30초까지 기다린 뒤 돌려준다
+    page.wait_for_shipping(timeout=30)
     return page
 
 
