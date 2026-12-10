@@ -224,3 +224,6 @@ screenshots/
 
 # pytest-html 리포트
 reports/
+
+# Appium Inspector / 디버그용 page source
+page_source*.xml

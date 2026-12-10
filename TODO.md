@@ -51,9 +51,13 @@
 - [x] 상품 목록 대기를 ProductsPage.wait_for_products로 통일 (LoginPage.wait_for_product_list 제거)
 - [x] 입력한 배송지(이름·주소·도시·국가)가 주문 확인(Review Order) 화면에 표시되는지 검증
 - [x] place_order가 go_to_review_order를 재사용하도록 CheckoutPage 정리
+- [x] README에 smoke 소요 시간 비교 기록
+- [x] .gitignore에 page_source*.xml 추가 (Inspector 디버그 파일 제외)
 
 ## 다음 할 일
 - [ ] 주문 확인 화면의 카드 번호 마스킹 표시 검증 (Inspector 확인 결과에 따라)
-- [ ] README에 smoke / 전체 실행 소요 시간 비교 기록
 - [ ] .gitignore에 page_source*.xml 추가 (Inspector 디버그 파일 제외)
 - [ ] AWS Device Farm 등 클라우드 디바이스 팜 연동 검토
+- [ ] README 전체(23~24개) 실행 소요 시간 기록
+- [ ] 주문 완료 후 장바구니가 비워지는지(뱃지 0) 검증
+- [ ] 장바구니에서 상품 삭제(Remove Item) 시 뱃지 감소 검증
